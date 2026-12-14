@@ -1,0 +1,31 @@
+﻿@page
+@model ErrorModel
+@{
+    // Standalone on purpose: the main layout reads the database, and the error may be a database failure.
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>@Model.Heading</title>
+<link href="~/css/bootstrap.min.css" rel="stylesheet"/>
+<link rel="stylesheet" type="text/css" href="~/css/custom.css" />
+</head>
+<body>
+<section class="content_wrapper">
+<div class="container">
+<div class="content">
+<h1>@Model.Heading</h1>
+<p>@Model.Message</p>
+<p><a href="~/">Back to the home page</a></p>
+@if (Model.ShowRequestId)
+{
+    <p><small>Reference: @Model.RequestId</small></p>
+}
+</div>
+</div>
+</section>
+</body>
+</html>

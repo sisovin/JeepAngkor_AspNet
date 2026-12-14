@@ -1,0 +1,49 @@
+@model JeepAngkor.Core.Layout.SiteLayoutModel
+@inject TimeProvider Clock
+@* Footer shared by _Layout (MasterPage.master) and _TourLayout (tour-detail.aspx); identical markup in both legacy files. *@
+@{ var site = Model; }
+<footer class="footer_wrapper">
+<div class="container">
+<div class="row">
+<div class="col-md-4 col-sm-6">
+<h2>Online Visitor</h2>
+<div class="online_visitor">
+    @Html.Raw(site.VisitorHtml)
+
+</div><!-- end online_visitor -->
+</div><!-- end col -->
+
+<div class="col-md-5 col-sm-6">
+<h2>Get in touch</h2>
+
+<div class="social">
+    @Html.Raw(site.SocialHtml)
+
+<div class="clear"></div>
+</div><!-- end social -->
+
+<div class="address">
+            @Html.Raw(site.FooterHtml)
+
+</div><!-- end address -->
+
+</div><!-- end col -->
+
+<div class="col-md-3 col-sm-12">
+<h2>Our Award</h2>
+<div class="award">
+                @Html.Raw(site.AwardHtml)
+
+</div>
+</div><!-- end col -->
+
+</div><!-- end row -->
+</div><!-- end container -->
+
+<div class="copyright">
+<div class="container">
+                    <p>@site.Copyright(Clock.GetLocalNow().Year)</p>
+</div>
+</div>
+
+</footer>

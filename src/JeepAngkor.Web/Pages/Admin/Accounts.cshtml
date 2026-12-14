@@ -1,0 +1,34 @@
+@page "/admin/accounts"
+@model JeepAngkor.Web.Pages.Admin.AccountsModel
+@* S4 decision (b): one simple page to add and remove admin accounts. *@
+@{ ViewData["Title"] = "Admin accounts"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / Settings</div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span><a class="btn" href="/admin/change-password">Change my password</a>
+</div>
+<partial name="_Message" />
+<div class="card">
+    <h2>Accounts that can sign in to this admin</h2>
+    <table class="table">
+        <thead><tr><th>E-mail</th><th>Status</th><th>Last sign-in (UTC)</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var a in Model.Accounts)
+        {
+            <tr>
+                <td>@a.UserName @if (a.Id == Model.CurrentUserId) { <span class="badge">you</span> }</td>
+                <td>@(a.IsApproved ? "Active" : "Disabled")@(a.Format == JeepAngkor.Core.Admin.AdminPasswordFormat.LegacySha1 ? " · old password, not signed in yet" : "")</td>
+                <td>@(a.LastLoginUtc?.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) ?? "never")</td>
+                <td class="right">@if (a.Id != Model.CurrentUserId) { <a class="btn btn-sm" href="/admin/accounts/@a.Id/delete">Remove</a> }</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+<form method="post" class="card narrow" autocomplete="off">
+    <h2>Add an account</h2>
+    @if (Model.Error is not null) { <div class="alert alert-err">@Model.Error</div> }
+    <div class="field"><label asp-for="Input.Email">E-mail</label><input asp-for="Input.Email" type="text" autocomplete="off" /><span asp-validation-for="Input.Email" class="text-err"></span><small>The new person signs in with this e-mail.</small></div>
+    <div class="field"><label asp-for="Input.Password">Password</label><input asp-for="Input.Password" type="password" autocomplete="new-password" value="" /><span asp-validation-for="Input.Password" class="text-err"></span><small>At least 10 characters. Give it to the person privately; they can change it after signing in.</small></div>
+    <div class="field"><label asp-for="Input.ConfirmPassword">Confirm Password</label><input asp-for="Input.ConfirmPassword" type="password" autocomplete="new-password" value="" /><span asp-validation-for="Input.ConfirmPassword" class="text-err"></span></div>
+    <div class="actions"><input type="submit" value="Add account" class="btn btn-primary" /></div>
+</form>

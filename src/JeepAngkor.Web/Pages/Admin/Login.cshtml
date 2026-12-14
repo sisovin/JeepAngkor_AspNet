@@ -1,0 +1,32 @@
+@page "/admin/login"
+@model JeepAngkor.Web.Pages.Admin.LoginModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Administrator login · @Model.BrandName</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link href="/admin/admin.css" rel="stylesheet" />
+</head>
+<body>
+<div class="login-wrap">
+    <div class="login-card">
+        <form method="post" class="card">
+            <h1>Administrator login</h1>
+            <p class="hint">@Model.BrandName</p>
+            @if (Model.FailureText is not null) { <div class="alert alert-err" id="Login1_FailureText">@Model.FailureText</div> }
+            <div class="field"><label asp-for="UserName">E-mail</label><input asp-for="UserName" type="text" placeholder="E-mail" autocomplete="username" maxlength="255" /></div>
+            <div class="field"><label asp-for="Password">Password</label><input asp-for="Password" type="password" placeholder="Password" autocomplete="current-password" maxlength="128" value="" /></div>
+            @if (Model.Notice is not null) { <div class="alert alert-ok" role="status">@Model.Notice</div> }
+            <div class="login-row"><label><input asp-for="Remember" type="checkbox" /> Remember Me</label><a href="/admin/forgot-password">Forget Password</a></div>
+            <input type="submit" value="Login" class="btn btn-primary block" />
+        </form>
+        <p class="login-foot">Powered by <a target="_blank" rel="noopener" href="http://angkorads.com">@Model.BrandName</a>. All rights reserved.</p>
+    </div>
+</div>
+</body>
+</html>

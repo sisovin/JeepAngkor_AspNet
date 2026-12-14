@@ -1,0 +1,75 @@
+@* Converted from MasterPage.master. Markup, CSS classes, element order and scripts are kept.
+   Differences (see docs/S0-report.md): no <form runat=server> wrapper (replaced by <div id="form1">),
+   nav links use the new clean URLs, the inline jQuery code moved unchanged to js/site-legacy.js,
+   and the broken AdSense (htps://) and Universal Analytics tags are removed (D7). *@
+@inject JeepAngkor.Core.Layout.ISiteLayoutService SiteLayout
+@{
+    var site = await SiteLayout.GetAsync(Context.RequestAborted);
+    var pageTitle = ViewData["Title"] as string ?? site.DefaultPageTitle;
+}
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+<title>@pageTitle</title>
+<meta name="keywords" id="keywords" content="@site.Keywords"/>
+<meta name="description" id="description" content="@site.Description"/>
+<link rel="shortcut icon" href="@site.FaviconUrl"/>
+<link href="~/css/bootstrap.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="~/css/font-awesome.min.css"/>
+<link rel="stylesheet" type="text/css" href="~/css/animate.css" />
+<link rel="stylesheet" type="text/css" href="~/css/nav.css" />
+<link rel="stylesheet" type="text/css" href="~/css/custom.css" />
+<link rel="stylesheet" href="~/gallery_files/vlb_files1/vlightbox1.css" type="text/css" />
+<link rel="stylesheet" href="~/gallery_files/vlb_files1/visuallightbox.css" type="text/css" media="screen" />
+    @await RenderSectionAsync("head", required: false)
+</head>
+<body>
+    <div id="form1">
+
+        <header class="slideshow_wrapper">
+<partial name="_SiteHeaderNav" model="site" />
+
+<div class="hidden-xs" id="amazingslider-wrapper-1" style="display:block;position:relative;max-width:100%;margin:0 auto;">
+<div id="amazingslider-1" style="display:block;position:relative;margin:0 auto;">
+<ul class="amazingslider-slides" style="display:none;">
+@foreach (var s in site.Slides)
+{
+            <li><img src="@s.ImageUrl" alt="@s.Title" data-description="@s.Alt" /></li>
+}
+</ul>
+</div>
+</div>
+
+<div class="visible-xs" id="amazingslider-wrapper-1" style="display:block;position:relative;max-width:100%;margin:0 auto;">
+<div id="amazingslider-mobile" style="display:block;position:relative;margin:0 auto;">
+<ul class="amazingslider-slides" style="display:none;">
+@foreach (var s in site.Slides)
+{
+                <li><img src="@s.ImageUrl" alt="" /></li>
+}
+</ul>
+</div>
+</div></header>
+    <!-- end slideshow_wrapper -->
+        @RenderBody()
+    <!-- end content_wrapper -->
+
+<partial name="_SiteFooter" model="site" />
+    <script src="/js/jquery.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/slider/amazingslider.js"></script>
+<script src="/slider/initslider-1.js"></script>
+<script src="/slider/initslider-mobile.js"></script>
+<script src="/gallery_files/vlb_engine/visuallightbox.js" type="text/javascript"></script>
+<script src="/gallery_files/vlb_engine/thumbscript1.js" type="text/javascript"></script>
+<script src="/gallery_files/vlb_engine/vlbdata1.js" type="text/javascript"></script>
+<script src="/js/site-legacy.js"></script>
+    @await RenderSectionAsync("scripts", required: false)
+    <script type="text/javascript" src="/js/scrolltop.js"></script>
+    </div>
+</body>
+</html>

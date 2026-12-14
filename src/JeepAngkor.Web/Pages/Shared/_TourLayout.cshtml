@@ -1,0 +1,45 @@
+@* Converted from the page shell of tour-detail.aspx (booking.aspx uses the same shell plus the date picker), which did not use MasterPage.master: no slideshow,
+   its own inline style (now css/tour-detail.css) and script (now js/tour-detail-legacy.js), and the slider
+   from slidetour/. The ShareThis and Universal Analytics tags are removed (D7). *@
+@inject JeepAngkor.Core.Layout.ISiteLayoutService SiteLayout
+@{
+    var site = await SiteLayout.GetAsync(Context.RequestAborted);
+    var pageTitle = ViewData["Title"] as string ?? site.DefaultPageTitle;
+}
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+<meta name="robots" content="index, follow" />
+<title>@pageTitle</title>
+<meta name="keywords" id="keywords" content="@site.Keywords"/>
+<meta name="description" id="description" content="@site.Description"/>
+<link rel="shortcut icon" href="@site.FaviconUrl"/>
+<link href="~/css/bootstrap.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="~/css/font-awesome.min.css"/>
+<link rel="stylesheet" type="text/css" href="~/css/animate.css" />
+<link rel="stylesheet" type="text/css" href="~/css/nav.css" />
+<link rel="stylesheet" type="text/css" href="~/css/custom.css" />
+<link rel="stylesheet" type="text/css" href="~/css/tour-detail.css" />
+    @await RenderSectionAsync("head", required: false)
+</head>
+<body>
+    <div id="form1">
+    <header class="slideshow_wrapper">
+<partial name="_SiteHeaderNav" model="site" />
+</header>
+    <!-- end slideshow_wrapper -->
+@RenderBody()
+<partial name="_SiteFooter" model="site" />
+    <script src="/js/jquery.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/slidetour/amazingslider.js"></script>
+<script src="/slidetour/initslider-1.js"></script>
+<script src="/js/tour-detail-legacy.js"></script>
+    @await RenderSectionAsync("scripts", required: false)
+<script type="text/javascript" src="/js/scrolltop.js"></script>
+    </div>
+</body>
+</html>

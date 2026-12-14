@@ -1,0 +1,33 @@
+@page "/admin"
+@model JeepAngkor.Web.Pages.Admin.IndexModel
+@* Legacy Administrator/Default.aspx was an empty welcome area; now a dashboard with shortcuts. *@
+@* No ViewData Title: the browser tab keeps the legacy site title (Tbl_Title 1). *@
+<div class="page-head"><div><h1>Welcome to Administrator</h1></div></div>
+<p class="hint">Choose what you want to update. Changes show on the public site as soon as you save.</p>
+<div class="dash">
+    <div class="card"><h2>Home page</h2><ul>
+        <li><a href="/admin/header">Logo, phone and e-mail</a></li>
+        <li><a href="/admin/slides">Slideshow</a></li>
+        <li><a href="/admin/content/home-body">Home body</a></li>
+        <li><a href="/admin/content/home-tripadvisor">Right: TripAdvisor</a></li>
+        <li><a href="/admin/content/home-description">Right: description</a></li></ul></div>
+    <div class="card"><h2>Tours</h2><ul>
+        <li><a href="/admin/tours">Tour menus and packages</a></li>
+        <li><a href="/admin/tours/new">Add a tour menu</a></li></ul></div>
+    <div class="card"><h2>Footer</h2><ul>
+        <li><a href="/admin/content/footer-visitor">Visitor</a></li>
+        <li><a href="/admin/content/footer-get-touch">Get in touch</a></li>
+        <li><a href="/admin/content/footer-contact">Contact</a></li>
+        <li><a href="/admin/content/footer-award">Award</a></li></ul></div>
+    <div class="card"><h2>Pages</h2><ul>
+        <li><a href="/admin/content/family-body">Our family</a></li>
+        <li><a href="/admin/content/video-body">Video</a></li>
+        <li><a href="/admin/photos">Photo gallery</a></li>
+        <li><a href="/admin/content/contact-body">Contact us</a></li></ul></div>
+    <div class="card"><h2>Settings</h2><ul>
+        <li><a href="/admin/seo">SEO: title, keywords, description</a></li>
+        <li><a href="/admin/main-contact">Main contact</a></li>
+        <li><a href="/admin/smtp">E-mail server (SMTP)</a></li>
+        <li><a href="/admin/accounts">Manage accounts</a></li>
+        <li><a href="/admin/change-password">Change my password</a></li></ul></div>
+</div>

@@ -1,0 +1,38 @@
+@page "/admin/smtp"
+@model JeepAngkor.Web.Pages.Admin.SmtpModel
+@{ ViewData["Title"] = "E-mail server (SMTP)"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / Settings</div><h1>@ViewData["Title"]</h1></div>
+</div>
+<partial name="_Message" />
+@if (Model.Overridden)
+{
+    <div class="alert alert-err">The server configuration (Enquiries:Smtp:Host) is set, so the site uses that instead of these settings.</div>
+}
+<form method="post" class="card" autocomplete="off">
+    <h2>Server</h2>
+    <p class="hint">Used for booking and contact enquiries and for "Forget Password" e-mails.</p>
+    <div asp-validation-summary="ModelOnly" class="text-err"></div>
+    <div class="grid-2">
+        <div class="field"><label asp-for="Form.Server">Mail server</label><input asp-for="Form.Server" placeholder="mail.example.com" /><span asp-validation-for="Form.Server" class="text-err"></span></div>
+        <div class="field"><label asp-for="Form.Port">Port</label><input asp-for="Form.Port" type="number" min="1" max="65535" /><span asp-validation-for="Form.Port" class="text-err"></span><small>Use 587 with SSL/TLS (STARTTLS). Port 465 is not supported by the current mail component.</small></div>
+        <div class="field"><label asp-for="Form.Address">Sender e-mail (also the login name)</label><input asp-for="Form.Address" type="text" /><span asp-validation-for="Form.Address" class="text-err"></span></div>
+        <div class="field"><label asp-for="Form.NewPassword">Password</label><input asp-for="Form.NewPassword" type="password" autocomplete="new-password" value="" placeholder="@(Model.HasPassword ? "(saved; leave empty to keep it)" : "(not set)")" /><small>Stored encrypted. It is never shown again.</small></div>
+    </div>
+    <div class="field"><label class="check"><input asp-for="Form.Ssl" type="checkbox" /> Use SSL/TLS</label></div>
+
+    <h2>Who receives enquiries</h2>
+    <div class="grid-2">
+        <div class="field"><label asp-for="Form.Customer">Enquiries go to</label><input asp-for="Form.Customer" type="text" /><span asp-validation-for="Form.Customer" class="text-err"></span></div>
+        <div></div>
+        <div class="field"><label asp-for="Form.Cc">CC (optional)</label><input asp-for="Form.Cc" type="text" /><span asp-validation-for="Form.Cc" class="text-err"></span></div>
+        <div class="field"><label asp-for="Form.Bcc">BCC (optional)</label><input asp-for="Form.Bcc" type="text" /><span asp-validation-for="Form.Bcc" class="text-err"></span></div>
+    </div>
+    <div class="actions"><input type="submit" value="Save" class="btn btn-primary" /><input type="button" value="Back" class="btn" data-href="/admin" /></div>
+</form>
+<form method="post" asp-page-handler="Test" class="card">
+    <h2>Send a test e-mail</h2>
+    <p class="hint">Sends a short message with the saved settings to your own address (@Model.Me). Save first if you changed something.</p>
+    @if (Model.TestError is not null) { <div class="alert alert-err">@Model.TestError</div> }
+    <input type="submit" value="Send test e-mail" class="btn" />
+</form>

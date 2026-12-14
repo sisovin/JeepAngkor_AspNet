@@ -1,0 +1,22 @@
+@page "/admin/tours/{id:int}/packages/{tourid:int}/edit"
+@model JeepAngkor.Web.Pages.Admin.PackageEditModel
+@inject JeepAngkor.Core.Html.ICmsHtmlSanitizer Sanitizer
+@* Legacy tours_Update.aspx?id=&tourid= (two obout editors: highlights and itinerary). *@
+@{ ViewData["Title"] = "Edit package"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / <a href="/admin/tours">Tours</a> / @Model.Tour.Title</div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span><a class="btn" href="/admin/tours/@Model.Tour.Id/packages/@Model.Package.Id/photos">Photos</a>
+</div>
+<partial name="_Message" />
+<form method="post" asp-route-id="@Model.Tour.Id" asp-route-tourid="@Model.Package.Id" class="card">
+    <div class="field"><label asp-for="PackageTitle">Title</label><input asp-for="PackageTitle" maxlength="255" /></div>
+    <div class="grid-2">
+        <div class="field"><label asp-for="Price">Price</label><input asp-for="Price" maxlength="255" /></div>
+        <div class="field"><label asp-for="Tourday">Days</label><input asp-for="Tourday" maxlength="255" /></div>
+        <div class="field"><label asp-for="Highlights">Highlights (HTML)</label><textarea asp-for="Highlights" class="editor editor-sm" spellcheck="false"></textarea></div>
+        <div class="field"><label>Preview</label><div class="preview">@Html.Raw(Sanitizer.Sanitize(Model.Highlights))</div></div>
+        <div class="field"><label asp-for="Itinerary">Itinerary (HTML)</label><textarea asp-for="Itinerary" class="editor" spellcheck="false"></textarea></div>
+        <div class="field"><label>Preview</label><div class="preview">@Html.Raw(Sanitizer.Sanitize(Model.Itinerary))</div></div>
+    </div>
+    <div class="actions"><input type="submit" value="Save" class="btn btn-primary" /><input type="button" value="Back" class="btn" data-href="/admin/tours" /></div>
+</form>

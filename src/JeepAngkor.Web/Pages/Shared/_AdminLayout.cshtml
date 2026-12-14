@@ -1,0 +1,68 @@
+@inject JeepAngkor.Core.Layout.ISiteLayoutService SiteLayout
+@{
+    // Replaces legacy Administrator/MasterPage.master (redesign requested 2026-12-14). Same menu targets, same
+    // page title source (Tbl_Title 1) and greeting ("Hi. {Tbl_Title 2}. ").
+    var site = await SiteLayout.GetAsync(Context.RequestAborted);
+    var path = Context.Request.Path.Value ?? "";
+    var groups = new (string Head, (string Href, string Text)[] Links)[]
+    {
+        ("Home page", [("/admin/header", "Home top (logo, phone)"), ("/admin/slides", "Slideshow"), ("/admin/content/home-body", "Home body"),
+                       ("/admin/content/home-tripadvisor", "Right: TripAdvisor"), ("/admin/content/home-description", "Right: description")]),
+        ("Footer", [("/admin/content/footer-visitor", "Visitor"), ("/admin/content/footer-get-touch", "Get in touch"),
+                    ("/admin/content/footer-contact", "Contact"), ("/admin/content/footer-award", "Award")]),
+        ("Tours", [("/admin/tours", "Tour menus & packages")]),
+        ("Our family", [("/admin/content/family-body", "Body"), ("/admin/content/family-right", "Right column")]),
+        ("Video", [("/admin/content/video-body", "Body"), ("/admin/content/video-left", "Left column"), ("/admin/content/video-right", "Right column")]),
+        ("Photos", [("/admin/photos", "Photo gallery")]),
+        ("Contact us", [("/admin/content/contact-body", "Body"), ("/admin/content/contact-map", "Map")]),
+        ("Settings", [("/admin/seo", "SEO"), ("/admin/main-contact", "Main contact"), ("/admin/smtp", "E-mail server (SMTP)"), ("/admin/accounts", "Manage accounts"), ("/admin/change-password", "My password")]),
+    };
+    bool Active(string href) => href == "/admin"
+        ? path.TrimEnd('/').Equals("/admin", StringComparison.OrdinalIgnoreCase)
+        : path.Equals(href, StringComparison.OrdinalIgnoreCase) || path.StartsWith(href + "/", StringComparison.OrdinalIgnoreCase);
+    var title = ViewData["Title"] as string;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(title is null ? site.DefaultPageTitle : title + " · " + site.DefaultPageTitle)</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link href="/admin/admin.css" rel="stylesheet" />
+</head>
+<body>
+<div class="adm-shell">
+    <aside class="adm-side" id="adm-side">
+        <a class="adm-brand" href="/admin">
+            <img src="@site.LogoUrl" alt="" />
+            <span><b>@site.BrandName</b><small>Administrator</small></span>
+        </a>
+        <nav class="adm-nav" aria-label="Admin menu">
+            <a href="/admin" class="@(Active("/admin") ? "active" : null)">Dashboard</a>
+            @foreach (var g in groups)
+            {
+                <h4>@g.Head</h4>
+                @foreach (var l in g.Links)
+                {
+                    <a href="@l.Href" class="@(Active(l.Href) ? "active" : null)">@l.Text</a>
+                }
+            }
+        </nav>
+    </aside>
+    <div class="adm-main">
+        <header class="adm-top">
+            <button type="button" class="btn btn-sm adm-menu-btn" data-toggle-nav>&#9776; Menu</button>
+            <span class="who">Hi. @site.BrandName. </span>
+            <span class="spacer"></span>
+            <a class="btn btn-sm" href="/" target="_blank" rel="noopener">View site</a>
+            <form asp-page="/Admin/Logout" method="post"><button type="submit" class="btn btn-sm">Sign out</button></form>
+        </header>
+        <main class="adm-content">
+            @RenderBody()
+        </main>
+    </div>
+</div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

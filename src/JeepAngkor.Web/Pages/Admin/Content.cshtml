@@ -1,0 +1,34 @@
+@page "/admin/content/{key}"
+@model JeepAngkor.Web.Pages.Admin.ContentModel
+@* Replaces the 14 obout-editor pages (Home_Body.aspx, Family_right.aspx ...). D5: HTML text box + cleaned preview. *@
+@{ ViewData["Title"] = Model.Block.Heading; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / Page text</div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span>
+</div>
+<partial name="_Message" />
+<form method="post" class="card">
+    <h2>HTML</h2>
+    <p class="hint">Edit the HTML of this block. Scripts and unsafe tags are removed when the page is shown.</p>
+    <div class="field"><textarea asp-for="Html" class="editor" spellcheck="false" aria-label="HTML"></textarea></div>
+    @if (Model.Error is not null) { <div class="alert alert-err">@Model.Error</div> }
+    <div class="actions"><input type="submit" value="Save" class="btn btn-primary" /><input type="button" value="Back" class="btn" data-href="/admin" /></div>
+</form>
+<div class="card">
+    <h2>Preview</h2>
+    <p class="hint">What visitors see after cleaning. Save to update it.</p>
+    <div class="preview">@Html.Raw(Model.Preview)</div>
+</div>
+<form method="post" asp-page-handler="Upload" enctype="multipart/form-data" class="card">
+    <h2>Upload an image for this text</h2>
+    <div class="file-row"><input type="file" name="image" accept=".gif,.jpg,.png" required /> <input type="submit" value="Upload" class="btn" /></div>
+    <small class="hint">GIF, JPG or PNG, 5 MB at most.</small>
+    @if (Model.UploadedUrl is not null)
+    {
+        <div class="alert alert-ok">Uploaded. Paste this into the HTML: <code>&lt;img src="@Model.UploadedUrl" alt="" /&gt;</code></div>
+    }
+    else if (Model.UploadError is not null)
+    {
+        <div class="alert alert-err">@Model.UploadError</div>
+    }
+</form>

@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+    <!-- Legacy names (Db_Home, DesTop1 …) are kept on purpose; CA1707/CA1711 would fight that. -->
+    <NoWarn>$(NoWarn);CA1707;CA1711;CA1515;CA1848;CA1716;CA1056;CA1054;CA1055;CA1002;CA1861</NoWarn>
+  </PropertyGroup>
+</Project>

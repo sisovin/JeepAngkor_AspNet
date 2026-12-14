@@ -1,0 +1,9 @@
+@model string?
+@{ var selectedDone = false; }
+	<option value="">-- Select Your Nationality --</option>
+@foreach (var c in JeepAngkor.Core.Enquiries.EnquiryOptions.Countries)
+{
+    var sel = !selectedDone && Model == c;
+    if (sel) { selectedDone = true; }
+	<option value="@c" selected="@sel">@c</option>
+}

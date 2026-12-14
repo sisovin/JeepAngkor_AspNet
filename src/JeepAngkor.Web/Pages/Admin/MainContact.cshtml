@@ -1,0 +1,28 @@
+@page "/admin/main-contact"
+@model JeepAngkor.Web.Pages.Admin.MainContactModel
+@* Legacy Homecontact_show.aspx. E-mail settings moved to /admin/smtp. *@
+@{ ViewData["Title"] = "Main contact"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / Settings</div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span>
+</div>
+<partial name="_Message" />
+<div class="grid-2">
+    <form method="post" asp-page-handler="Copyright" class="card">
+        <h2>Copyright name</h2>
+        @if (Model.Message1 == JeepAngkor.Web.Pages.Admin.MainContactModel.Required) { <div class="alert alert-err">Please fill in this field.</div> } else if (Model.Message1 is not null) { <div class="alert alert-ok">@Model.Message1</div> }
+        <div class="field"><label asp-for="Copyright">Name shown in the footer</label><input asp-for="Copyright" /></div>
+        <input type="submit" value="Save" class="btn btn-primary" />
+    </form>
+    <form method="post" asp-page-handler="LoginLink" class="card">
+        <h2>Image address</h2>
+        @if (Model.Message2 == JeepAngkor.Web.Pages.Admin.MainContactModel.Required) { <div class="alert alert-err">Please fill in this field.</div> } else if (Model.Message2 is not null) { <div class="alert alert-ok">@Model.Message2</div> }
+        <div class="field"><label asp-for="LoginLink">Login link</label><input asp-for="LoginLink" /><small>Address the site's images are loaded from, for example /login.</small></div>
+        <input type="submit" value="Save" class="btn btn-primary" />
+    </form>
+</div>
+<div class="card">
+    <h2>E-mail settings</h2>
+    <p class="hint">The mail server, sender and the address that receives enquiries now have their own page.</p>
+    <a class="btn btn-primary" href="/admin/smtp">Open e-mail server (SMTP) settings</a>
+</div>

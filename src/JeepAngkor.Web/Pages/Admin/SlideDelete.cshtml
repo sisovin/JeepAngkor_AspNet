@@ -1,0 +1,14 @@
+@page "/admin/slides/{id:int}/delete"
+@model JeepAngkor.Web.Pages.Admin.SlideDeleteModel
+@* Legacy Homeslide_Delete.aspx: confirm, then delete. Image files stay on disk, as in the legacy site. *@
+@{ ViewData["Title"] = "Delete this slide?"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / <a href="/admin/slides">Slideshow</a></div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span>
+</div>
+<partial name="_Message" />
+<form method="post" asp-route-id="@Model.Slide.Id" class="card">
+    <img class="media-preview" src="@Model.ImageUrl(Model.Slide.FileImage)" alt="" /><p><b>@Model.Slide.Title</b></p>
+    <p>This cannot be undone.</p>
+    <div class="actions"><input type="submit" value="Delete" class="btn btn-danger" /><input type="button" value="Back" class="btn" data-href="/admin/slides" /></div>
+</form>

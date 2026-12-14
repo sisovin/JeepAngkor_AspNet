@@ -1,0 +1,5 @@
+@model string?
+@foreach (var t in JeepAngkor.Core.Enquiries.EnquiryOptions.Titles)
+{
+	<option value="@t.Value" selected="@(Model == t.Value)">@t.Text</option>
+}

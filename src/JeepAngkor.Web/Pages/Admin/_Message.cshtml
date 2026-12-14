@@ -1,0 +1,6 @@
+@model object
+@{ var msg = ViewContext.ViewData.Model is JeepAngkor.Web.Pages.Admin.AdminPageModel m ? m.Message : null; }
+@if (msg is not null)
+{
+    <div class="alert alert-ok" role="status">@msg</div>
+}

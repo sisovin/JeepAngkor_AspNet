@@ -1,0 +1,456 @@
+﻿body{
+line-height: 1.5em;
+font-family:Arial, Verdana, Tahoma, Helvetica, Century Gothic, sans-serif;
+font-size:13px;
+background-color:#eee;
+	
+
+}
+#slideshow {
+    position:relative;    
+	
+	
+}
+#slideshow img {	
+	
+	
+	top: 0;
+	left: 0;
+	
+}
+
+#maincontainer{
+width:100%;
+margin: 0 auto;
+
+padding-top:10px;
+
+}
+
+#mtop
+{
+	width:240px;
+	
+}
+#mtop .subtop
+{
+	width:240px;
+	font-size:11px;
+}
+#mtop .subtop a
+{		
+	color:navy;	
+	text-decoration:none;
+	
+}
+#mtop .subtop a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}
+#mtop .toplive
+{
+	width:520px;
+font-size:13px;
+
+}
+#mtop .toplive a
+{		
+	color:navy;	
+	text-decoration:none;
+	
+}
+#mtop .toplive a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}
+#mmenu{
+width:990px;
+color:white;
+background:url(bg/bg-menu-l.jpg) repeat-x;
+height:32px;
+margin-top:5px;
+margin-bottom:5px;
+padding-top:0px;
+}
+
+#mmenu .menu{
+color:white;
+height:33px;
+font-size:12px;
+
+font-family:arial;
+font-weight:bold;
+}
+
+#mmenu .menu a
+{
+color:White;
+text-decoration:none;
+/*background:url(bg/menuover.jpg) repeat-x;*/
+float:left;
+padding-left:11px; padding-right:11px;
+height:26px;
+padding-top:6px;
+border-right:0px solid silver;
+}
+#mmenu .menu a:hover
+{
+color:Navy;
+text-decoration:none;
+background:url(bg/menuover.jpg) repeat-x;
+}
+#mmenu .menu .selected
+{
+color:Navy;
+text-decoration:none;
+background:url(bg/menuover.jpg) repeat-x;
+}
+
+#mslides
+{
+	width:990px;
+	margin-bottom:5px; margin-top:2px;
+}
+#mslides .subslide
+{
+	width:990px;
+	height:300px;
+}
+
+#mslides .subslide a
+{		
+	color:navy;	
+	text-decoration:none;
+	
+}
+#mslides .subslide a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}
+#mslides1
+{
+	width:990px;
+	margin-bottom:5px; margin-top:2px;
+}
+#mslides1 .subslide1
+{
+	width:990px;
+	
+}
+
+#mslides1 .subslide1 a
+{		
+	color:navy;	
+	text-decoration:none;
+	
+}
+#mslides1 .subslide1 a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}
+
+#slider {
+	margin:0;
+	padding:0;
+	list-style:none;
+}
+#slider ul, #slider li {
+	margin:0;
+	padding:0;
+	list-style:none;
+}
+/* 
+    define width and height of list item (slide)
+    entire slider area will adjust according to the parameters provided here
+*/
+#slider li {
+	width:990px;
+	height:300px;
+	overflow:hidden;
+}
+p#controls {
+	margin:0;
+	position:relative;
+}
+#prevBtn, #nextBtn {
+	display:block;
+	margin:0;
+	overflow:hidden;
+	width:44px;
+	height:44px;
+	position:absolute;
+	left:;
+	top:-25px;
+}
+#nextBtn {
+	left:970px;
+}
+#prevBtn a {
+	display:block;
+	width:44px;
+	height:44px;
+	background: url(images/l_arraw.png) no-repeat 0 0;
+}
+#nextBtn a {
+	display:block;
+	width:44px;
+	height:44px;
+	background: url(images/r_arrow.png) no-repeat 0 0;
+}
+
+
+
+#mbodys
+{
+	padding-left:20px;
+	
+}
+
+#mbodys a
+{		
+	color:navy;	
+	text-decoration:none;
+	
+}
+#mbodys a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}
+
+
+#easyscroll{
+	background:white;
+	margin:0px;
+	/* add additional styling */
+	}	
+
+	/* easyscroll navigation buttons */	
+
+	#easyscrollnav, #easyscrollnav li{
+		height:25px;
+		line-height:25px;
+		margin:0;	
+		padding:0;
+		}	
+	#easyscrollnav{
+		margin:1em 0;	
+		}			
+	#easyscrollnav li{
+		list-style:none;
+		float:left;
+		background:#eee;
+		margin-right:10px;		
+		padding:0 10px;
+		color:blue;
+		cursor:pointer;
+		font-weight: bold;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size: 11px;
+		}					
+	#easyscrollnav li.over{
+		color:#999;
+		text-decoration:underline;
+		}					
+#mbody
+{
+	width:580px;
+	
+}
+#mbody .subbody
+{
+	width:580px;
+	
+}
+#mbody .subbody a
+{		
+	color:navy;	
+	text-decoration:none;
+	
+}
+#mbody .subbody a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}
+#mbody1
+{
+	width:740px;
+	
+}
+#mbody1 .subbody1
+{
+	width:740px;
+	
+}
+#mbody1 .subbody1 a
+{		
+	color:navy;	
+	text-decoration:none;
+	
+}
+#mbody1 .subbody1 a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}
+
+#mbody1 .subbody2
+{
+	width:740px;
+	font-weight:bold;
+}
+#mbody1 .subbody2 a
+{		
+	color:Navy;
+text-decoration:none;
+/*background:url(bg/menuover.jpg) repeat-x;*/
+padding:5px;
+border:1px solid silver;
+display:block;	
+}
+#mbody1 .subbody2 a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	background-color:lightblue;
+}
+
+
+
+
+#mleft
+{
+	width:220px;
+	
+}
+
+
+#mleft .subleft
+{
+	width:220px;
+	font-family:Century Gothic;
+	font-weight:bold;
+	font-size:12px;
+}
+
+#mleft .subleft a
+{		
+	color:navy;	
+	padding-left:10px;
+	padding-top:2px;
+	padding-bottom:2px;
+	text-decoration:none;
+	display:block;
+	border-bottom:1px solid silver; 
+}
+#mleft .subleft a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	background:url(bg/bg-menu-l.jpg) repeat-x;
+}
+#mleft .leftbottom
+{
+	width:240px;
+	padding-top:10px;
+}
+
+#mleft .leftbottom a
+{		
+	color:navy;	
+	text-decoration:none;
+	
+}
+#mleft .leftbottom a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}
+
+#mright
+{
+	width:150px;
+	
+}
+
+
+#mright .subright
+{
+	width:150px;
+	
+}
+
+#mright .subright a
+{		
+	color:navy;	
+	text-decoration:none;
+	
+}
+#mright .subright a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}
+
+#mfooter
+{
+	width:990px;
+	
+}
+#mfooter .subfooter
+{
+	width:990px;
+	text-align:center;
+	color:White;
+	font-size:10px;
+	background:url(bg/bg-menu-l.jpg) repeat-x;
+    height :28px;
+    margin-top:5px; 
+    
+    padding-top:7px;
+    font-family:Century Gothic;
+}
+#mfooter .subfooter a
+{		
+	color:Yellow;	
+	text-decoration:none;
+	
+}
+#mfooter .subfooter a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}
+#mfooter .footerbottom
+{
+	width:990px;
+	margin-bottom:5px;
+}
+
+#mfooter .footerbottom a
+{		
+	color:navy;	
+	text-decoration:none;
+	
+}
+#mfooter .footerbottom a:hover
+{		
+	color:red;	
+	text-decoration:none;
+	
+}

@@ -1,0 +1,24 @@
+@page "/admin/slides/{id:int}/edit"
+@model JeepAngkor.Web.Pages.Admin.SlideEditModel
+@* Legacy Homeslide_Update.aspx: text and image are saved separately. *@
+@{ ViewData["Title"] = "Edit slide"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / <a href="/admin/slides">Slideshow</a></div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span>
+</div>
+<partial name="_Message" />
+<div class="grid-2">
+    <form method="post" asp-page-handler="Text" asp-route-id="@Model.Slide.Id" class="card">
+        <h2>Text</h2>
+        <div class="field"><label asp-for="SlideTitle">Title</label><input asp-for="SlideTitle" /></div>
+        <div class="field"><label asp-for="Alt">Alt text</label><input asp-for="Alt" /></div>
+        <div class="actions"><input type="submit" value="Save" class="btn btn-primary" /><input type="button" value="Back" class="btn" data-href="/admin/slides" /></div>
+    </form>
+    <form method="post" asp-page-handler="Image" asp-route-id="@Model.Slide.Id" enctype="multipart/form-data" class="card">
+        <h2>Image</h2>
+        <img class="media-preview" src="@Model.ImageUrl(Model.Slide.FileImage)" alt="Current image" />
+        <div class="file-row"><input type="file" name="image" accept=".gif,.jpg,.png" required /> <input type="submit" value="Replace image" class="btn" /></div>
+        <small class="hint">GIF, JPG or PNG, 5 MB at most.</small>
+        @if (Model.ImageError is not null) { <div class="alert alert-err">@Model.ImageError</div> }
+    </form>
+</div>

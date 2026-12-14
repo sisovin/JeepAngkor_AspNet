@@ -1,0 +1,52 @@
+           body{ background-color: #2E363F; padding: 0; margin-top: 10%; }
+           .shadow {
+             box-shadow: 0 0 20px rgba(0,0,0,.4);
+-moz-box-shadow: 0 0 20px rgba(0,0,0,.4);
+-webkit-box-shadow: 0 0 20px rgba(0,0,0,.4);
+-moz-box-sizing: border-box;
+-webkit-box-sizing: border-box;
+box-sizing: border-box;
+           }
+
+           .loading,.loading>td,.loading>th,.nav li.loading.active>a,.pagination li.loading,.pagination>li.active.loading>a,.pager>li.loading>a{
+    background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0) 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0));
+    background-size: 40px 40px;
+animation: 2s linear 0s normal none infinite progress-bar-stripes;
+-webkit-animation: progress-bar-stripes 2s linear infinite;
+}
+.btn.btn-default.loading,input[type="text"].loading,select.loading,textarea.loading,.well.loading,.list-group-item.loading,.pagination>li.active.loading>a,.pager>li.loading>a{
+background-image: linear-gradient(45deg, rgba(235, 235, 235, 0.15) 25%, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0) 50%, rgba(235, 235, 235, 0.15) 50%, rgba(235, 235, 235, 0.15) 75%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0));
+}
+
+           #rotatingImg { display: none; }
+					#rotatingDiv {
+						display: block;
+						margin: 32px auto;
+						height:50px;
+						width:50px;
+						-webkit-animation: rotation .7s infinite linear;
+						-moz-animation: rotation .7s infinite linear;
+						-o-animation: rotation .7s infinite linear;
+						animation: rotation .7s infinite linear;
+						border-left:8px solid rgba(0,0,0,.20);
+						border-right:8px solid rgba(0,0,0,.20);
+						border-bottom:8px solid rgba(0,0,0,.20);
+						border-top:8px solid rgba(33,128,192,1);
+						border-radius:100%;
+					}
+					@keyframes rotation {
+						from {transform: rotate(0deg);}
+						to {transform: rotate(359deg);}
+					}
+					@-webkit-keyframes rotation {
+						from {-webkit-transform: rotate(0deg);}
+						to {-webkit-transform: rotate(359deg);}
+					}
+					@-moz-keyframes rotation {
+						from {-moz-transform: rotate(0deg);}
+						to {-moz-transform: rotate(359deg);}
+					}
+					@-o-keyframes rotation {
+						from {-o-transform: rotate(0deg);}
+						to {-o-transform: rotate(359deg);}
+					}

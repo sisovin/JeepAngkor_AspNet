@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+# Exported data contains the plain-text SMTP password and membership hashes from the legacy DB.
+database/02_data.sql
+# Decompiled legacy code: reference only, not part of the product.
+legacy-decompiled/
+# Local settings with secrets (database password).
+.env

@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\JeepAngkor.Core\JeepAngkor.Core.csproj" />
+    <ProjectReference Include="..\JeepAngkor.Data\JeepAngkor.Data.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>3084a91b-026a-4cc2-89c4-32d7cba0401e</UserSecretsId>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,111 @@
+@page "/booking"
+@model BookingModel
+@{
+    Layout = "_TourLayout";
+    ViewData["Title"] = Model.PageData.PageTitle;
+    var d = Model.PageData;
+}
+@section head {
+<link href="~/css/jquery.datetimepicker.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="~/css/message-box.css" />
+}
+@section scripts {
+        <script src="/js/jquery.datetimepicker.js"></script>
+<script src="/js/booking-legacy.js"></script>
+}
+@* Converted from booking.aspx. The form now posts to this page (D3); the legacy div "form" posted nothing.
+   The hidden e_tourname/e_tourprice fields (hard-coded "Angkor Complex & Sunrise"/"$140.00") are removed:
+   the tour is taken from the URL ids and the database. The reCAPTCHA div had no script and is removed. *@
+<section class="content_wrapper">
+<div class="container">
+<div class="content">
+<h1>Booking: @d.Name</h1>
+<ol class="breadcrumb">
+	<li>You are here</li>
+	<li><a href="~/" title="Home">Home</a></li>
+	<li><a href="@d.CategoryUrl" title="@d.CategoryTitle">@d.CategoryTitle</a></li>
+	<li class="active">@d.Name</li>
+</ol>
+<div class="row">
+<div class="col-md-6 col-sm-6">
+    <div id="amazingslider-wrapper-1" style="display:block;position:relative;max-width:620px;margin:0px auto">
+<div id="amazingslider-1" style="display:block;position:relative;margin:0 auto;">
+<ul class="amazingslider-slides" style="display:none;">
+@foreach (var url in d.PhotoUrls)
+{
+<li><img src="@url" alt="@d.Name" /></li>
+}
+</ul>
+</div>
+</div>
+<div class="tour_overview">
+<p style="font-size:13pt; text-transform:capitalize;">
+	<b>@d.Name</b>
+</p>
+<p style="margin: 0px 0px 10px; text-align: justify; line-height: 16.5pt;">
+	<b><span style="margin: 0px; text-transform:capitalize;">@d.TourCode</span></b></p>
+<p>
+    @Html.Raw(d.DescriptionHtml)
+</p>
+<div class="tour_price_home">
+	<p>Start From:<br><span>@d.PriceText</span></p>
+</div><!-- end tour_price -->
+</div><!-- end tour_overview -->
+</div><!-- end col -->
+<div class="col-md-6 col-sm-6">
+<div class="contact-form">
+<form class="well" name="bookform" method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="hp-field" aria-hidden="true"><label for="Input_Website">Leave this empty</label><input asp-for="Input.Website" tabindex="-1" autocomplete="off" /></div>
+<label asp-for="Input.Title">Title</label>
+<select asp-for="Input.Title" class="form-control input-sm" required>
+<partial name="_TitleOptions" model="Model.Input.Title" />
+</select>
+<span asp-validation-for="Input.Title" class="text-danger"></span>
+<label asp-for="Input.FullName">Enter Full Name</label>
+<input type="text" asp-for="Input.FullName" class="form-control input-sm" maxlength="100" required>
+<span asp-validation-for="Input.FullName" class="text-danger"></span>
+<label asp-for="Input.Email">Enter Email</label>
+<input type="email" asp-for="Input.Email" class="form-control input-sm" maxlength="150" required>
+<span asp-validation-for="Input.Email" class="text-danger"></span>
+<label asp-for="Input.Country">Select Country</label>
+<select asp-for="Input.Country" class="form-control input-sm" required>
+<partial name="_CountryOptions" model="Model.Input.Country" />
+  </select>
+<span asp-validation-for="Input.Country" class="text-danger"></span>
+<label asp-for="Input.City">Your City</label>
+<input asp-for="Input.City" type="text" required class="form-control input-sm" maxlength="100">
+<span asp-validation-for="Input.City" class="text-danger"></span>
+<label for="arr-date">Arrival Date</label>
+<input class="form-control input-sm" asp-for="Input.ArrivalDate" type="text" placeholder="Arrival Date" id="arr-date">
+<span asp-validation-for="Input.ArrivalDate" class="text-danger"></span>
+<label for="dep-date">Departure Date</label>
+<input class="form-control input-sm" asp-for="Input.DepartureDate" type="text" placeholder="Departure Date" id="dep-date">
+<span asp-validation-for="Input.DepartureDate" class="text-danger"></span>
+<label asp-for="Input.Persons">Number of Person</label>
+<input type="text" asp-for="Input.Persons" class="form-control input-sm" inputmode="numeric" maxlength="2" required>
+<span asp-validation-for="Input.Persons" class="text-danger"></span>
+<label asp-for="Input.Comment">Travel Detail</label>
+<textarea asp-for="Input.Comment" class="form-control input-sm" rows="7" maxlength="4000"></textarea>
+<span asp-validation-for="Input.Comment" class="text-danger"></span>
+<br/>
+<input class="btnorange" type="submit" value="Send Now" name="btnsubmit">
+</form>
+</div><!-- end contact-form -->
+</div><!-- end col -->
+</div><!-- end row -->
+</div><!-- end content -->
+</div><!-- end container -->
+</section><!-- end content_wrapper -->
+<section class="package_tour">
+<div class="container">
+<h2>Related Tours</h2>
+<div class="row">
+@foreach (var t in d.Related)
+{
+    <partial name="_TourCard" model="(t, false)" />
+}
+</div><!-- end row -->
+</div><!-- end container -->
+</section><!-- end package_tour -->
+<partial name="_EnquirySent" />

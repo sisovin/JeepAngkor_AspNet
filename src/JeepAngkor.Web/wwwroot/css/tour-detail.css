@@ -1,0 +1,15 @@
+/* Moved unchanged from the inline <style> block of tour-detail.aspx. */
+	.header_wrapper{
+		position: relative;
+	}
+	.header_inner{
+		background: #333;
+	}
+	.package_tour{
+		background: #f2f2f2;
+		padding-bottom: 30px;
+		padding-top: 20px;
+	}
+	.t_box{
+		background: #fff;
+	}

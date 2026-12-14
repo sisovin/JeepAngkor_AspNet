@@ -1,0 +1,14 @@
+@page "/admin/photos/new"
+@model JeepAngkor.Web.Pages.Admin.PhotoNewModel
+@* Legacy photo_insert.aspx *@
+@{ ViewData["Title"] = "Add a photo"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / <a href="/admin/photos">Photo gallery</a></div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span>
+</div>
+<partial name="_Message" />
+<form method="post" enctype="multipart/form-data" class="card">
+    @if (Model.Error is not null) { <div class="alert alert-err">@Model.Error</div> }
+    <div class="field"><label>Image</label><div class="file-row"><input type="file" name="image" accept=".gif,.jpg,.png" required /></div><small class="hint">GIF, JPG or PNG, 5 MB at most.</small></div>
+    <div class="actions"><input type="submit" value="Save" class="btn btn-primary" /><input type="button" value="Back" class="btn" data-href="/admin/photos" /></div>
+</form>

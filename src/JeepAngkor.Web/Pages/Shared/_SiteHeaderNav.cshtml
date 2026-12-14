@@ -1,0 +1,64 @@
+@model JeepAngkor.Core.Layout.SiteLayoutModel
+@* Header bar and navigation shared by _Layout (MasterPage.master) and _TourLayout (tour-detail.aspx); identical markup in both legacy files. *@
+@{ var site = Model; }
+<div class="header_wrapper">
+<div class="header_top">
+<div class="container">
+<div class="tel_top">
+<ul>
+	<li><a href="tel:@site.PhoneDial"><i class="fa fa-phone"></i> @site.Phone</a></li>
+	<li><a href="mailto:@site.Email"><i class="fa fa-envelope"></i> @site.Email</a></li>
+</ul>
+<div class="clear"></div>
+</div><!-- end tel_top -->
+</div><!-- end container -->
+</div><!-- end header_top -->
+<div class="header_inner">
+<div class="container">
+<div class="row">
+<div class="col-md-3 col-sm-8 col-xs-8">
+<div class="logo_cus">
+            <a href="~/" title="@site.BrandName"><img src="@site.LogoUrl" alt="@site.BrandName" /></a>
+</div><!-- end logo_cus -->
+</div><!-- end col -->
+
+<div class="col-sm-4 col-xs-4 visible-sm visible-xs">
+<div class="navbar-header" data-toggle="collapse" data-target=".bs-navbar-collapse">
+	<button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target=".bs-navbar-collapse">
+		<img src="~/images/menu-button.svg" width="30" />
+	</button>
+</div>
+</div><!-- end col -->
+
+<div class="col-md-9 col-sm-12 col-xs-12">
+<div class="nav-wrapper">
+<div class="navbar navbar-inverse" role="banner">
+
+<nav class="collapse navbar-collapse bs-navbar-collapse" role="navigation">
+<ul class="nav navbar-nav">
+	<li><a href="~/" title="Home">Home</a></li>
+	<li><a href="~/our-family" title="Our Family">Our Family</a></li>
+	<li class="dropdown">
+	<a class="dropdown-toggle" data-toggle="dropdown" href="#">Jeep package <i class="caret"></i></a>
+	<ul class="dropdown-menu">
+@foreach (var t in site.TourMenu)
+{
+		<li><a href="~/tour?id=@t.Id&amp;title=@(t.Slug).html" title="@t.Title">@t.Title</a></li>
+}
+		</ul>
+	</li>
+	<li><a href="~/video" title="Video">Video</a></li>
+	<li><a href="~/photo-gallery" title="Gallery">Gallery</a></li>
+	<li><a href="~/contact-us" title="Contact Us">Contact Us</a></li>
+</ul>
+</nav>
+
+</div>
+</div>
+
+<div class="clear"></div>
+</div><!-- end col -->
+</div><!-- end row -->
+</div><!-- end container -->
+</div><!-- end header_inner -->
+</div><!-- end header_wrapper -->

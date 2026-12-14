@@ -1,0 +1,28 @@
+@page "/our-family"
+@model OurFamilyModel
+@{ ViewData["Title"] = Model.PageData.PageTitle; }
+@* Converted from our-family.aspx. *@
+    <section class="content_wrapper">
+        <div class="container">
+        <div class="row">
+        <div class="col-md-9">
+        <div class="content">
+        <h1>Our Family</h1>
+        @Html.Raw(Model.PageData.BodyHtml)
+        </div>
+
+            <!-- end content -->
+        </div><!-- end col -->
+        <div class="col-md-3">
+        <div class="tripadvisor_widget">
+	        @Html.Raw(Model.PageData.TripAdvisorHtml)
+        </div><!-- end tripadvisor_widget -->
+	        <div class="facebook_widget">
+            @Html.Raw(Model.PageData.LeftHtml)
+	        </div>
+        <div class="clear"></div>
+
+        </div><!-- end col -->
+        </div><!-- end row -->
+        </div><!-- end container -->
+    </section>

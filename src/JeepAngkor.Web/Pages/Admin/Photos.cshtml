@@ -1,0 +1,22 @@
+@page "/admin/photos"
+@model JeepAngkor.Web.Pages.Admin.PhotosModel
+@* Legacy photo_Show.aspx *@
+@{ ViewData["Title"] = "Photo gallery"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a></div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span><a class="btn btn-primary" href="/admin/photos/new">+ Add photo</a>
+</div>
+<partial name="_Message" />
+@if (Model.Photos.Count == 0) { <div class="card empty">No photos yet.</div> }
+<div class="tiles">
+@foreach (var p in Model.Photos)
+{
+    <div class="tile">
+        <img class="thumb" src="@Model.ImageUrl(p.FileImage)" alt="" loading="lazy" />
+        <div class="foot">
+            <a class="btn btn-sm" href="/admin/photos/@p.Id/edit">Edit</a>
+            <a class="btn btn-sm" href="/admin/photos/@p.Id/delete">Delete</a>
+        </div>
+    </div>
+}
+</div>

@@ -1,0 +1,14 @@
+@page "/admin/tours/{id:int}/delete"
+@model JeepAngkor.Web.Pages.Admin.TourDeleteModel
+@* Legacy tour_Delete.aspx: confirm, then delete. Image files stay on disk, as in the legacy site. *@
+@{ ViewData["Title"] = "Delete this tour menu?"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / <a href="/admin/tours">Tours</a></div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span>
+</div>
+<partial name="_Message" />
+<form method="post" asp-route-id="@Model.Tour.Id" class="card">
+    @if (Model.Error is not null) { <div class="alert alert-err">@Model.Error</div> }<p><b class="upper">@Model.Tour.Title</b></p>
+    <p>This cannot be undone.</p>
+    <div class="actions"><input type="submit" value="Delete" class="btn btn-danger" /><input type="button" value="Back" class="btn" data-href="/admin/tours" /></div>
+</form>

@@ -1,0 +1,42 @@
+@page "/admin/tours"
+@model JeepAngkor.Web.Pages.Admin.ToursModel
+@* Legacy tour_show.aspx: each tour menu with its packages. *@
+@{ ViewData["Title"] = "Tour menus"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a></div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span><a class="btn btn-primary" href="/admin/tours/new">+ Add tour menu</a>
+</div>
+<partial name="_Message" />
+@foreach (var (t, packages) in Model.Tours)
+{
+    <section class="card tour">
+        <div class="tour-head">
+            <img src="@Model.ImageUrl(t.Tourshow)" alt="" />
+            <h2>@t.Title</h2>
+            <a class="btn btn-sm btn-primary" href="/admin/tours/@t.Id/packages/new">+ Package</a>
+            <a class="btn btn-sm" href="/admin/tours/@t.Id/edit">Edit menu</a>
+            <a class="btn btn-sm" href="/admin/tours/@t.Id/delete">Delete</a>
+        </div>
+        @if (packages.Count == 0)
+        {
+            <div class="empty">No packages in this menu yet.</div>
+        }
+        else
+        {
+            <div class="tiles">
+            @foreach (var p in packages)
+            {
+                <div class="tile">
+                    <img class="thumb" src="@Model.ImageUrl(p.FileImage)" alt="" loading="lazy" />
+                    <div class="body"><b>@p.Title</b><span>@p.TourPrice · @p.Tourday</span></div>
+                    <div class="foot">
+                        <a class="btn btn-sm" href="/admin/tours/@t.Id/packages/@p.Id/edit">Edit</a>
+                        <a class="btn btn-sm" href="/admin/tours/@t.Id/packages/@p.Id/photos">Photos</a>
+                        <a class="btn btn-sm" href="/admin/tours/@t.Id/packages/@p.Id/delete">Delete</a>
+                    </div>
+                </div>
+            }
+            </div>
+        }
+    </section>
+}

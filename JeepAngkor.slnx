@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JeepAngkor.Web/JeepAngkor.Web.csproj" />
+    <Project Path="src/JeepAngkor.Core/JeepAngkor.Core.csproj" />
+    <Project Path="src/JeepAngkor.Data/JeepAngkor.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JeepAngkor.UnitTests/JeepAngkor.UnitTests.csproj" />
+    <Project Path="tests/JeepAngkor.IntegrationTests/JeepAngkor.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/JeepAngkor.AccessExport/JeepAngkor.AccessExport.csproj" />
+  </Folder>
+</Solution>

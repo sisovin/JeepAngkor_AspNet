@@ -1,0 +1,13 @@
+@page "/admin/accounts/{id:int}/delete"
+@model JeepAngkor.Web.Pages.Admin.AccountDeleteModel
+@{ ViewData["Title"] = "Remove this account?"; }
+<div class="page-head"><div><div class="crumb"><a href="/admin">Dashboard</a> / <a href="/admin/accounts">Admin accounts</a></div><h1>@ViewData["Title"]</h1></div></div>
+<form method="post" asp-route-id="@Model.Account.Id" class="card narrow">
+    @if (Model.Error is not null) { <div class="alert alert-err">@Model.Error</div> }
+    <p><b>@Model.Account.UserName</b></p>
+    <p>This person will no longer be able to sign in, and is signed out at once. This cannot be undone, but you can add the account again later.</p>
+    <div class="actions">
+        @if (Model.Error is null) { <input type="submit" value="Remove" class="btn btn-danger" /> }
+        <input type="button" value="Back" class="btn" data-href="/admin/accounts" />
+    </div>
+</form>

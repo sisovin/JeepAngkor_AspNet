@@ -1,0 +1,6 @@
+@* Shown once after a successful Post/Redirect/Get. Uses the legacy .message_box style from booking.aspx
+   and the legacy .message_close handler (site-legacy.js / tour-detail-legacy.js). The text is new: the legacy forms never confirmed anything. *@
+@if (TempData["EnquirySent"] is true)
+{
+<div class="message_box"><span class="message_close"><i class="fa fa-times"></i></span><p>Thank you. Your enquiry has been sent.<br />We will reply to you by email as soon as possible.</p></div>
+}

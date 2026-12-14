@@ -1,0 +1,35 @@
+@page "/admin/tours/{id:int}/packages/{tourid:int}/photos"
+@model JeepAngkor.Web.Pages.Admin.PackagePhotosModel
+@using JeepAngkor.Core.Admin
+@* Legacy tours_Update_photo.aspx: main photo + 4 slider photos, each uploaded on its own. *@
+@{
+    var rows = new (PackageImage Which, string Label, string? File)[]
+    {
+        (PackageImage.Main, "Main photo", Model.Package.FileImage),
+        (PackageImage.Start, "Slider photo 1", Model.Package.Tourstart),
+        (PackageImage.End, "Slider photo 2", Model.Package.Tourend),
+        (PackageImage.Term, "Slider photo 3", Model.Package.Tourterm),
+        (PackageImage.InExclude, "Slider photo 4", Model.Package.Tourinexclude),
+    };
+}
+@{ ViewData["Title"] = "Package photos"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / <a href="/admin/tours">Tours</a> / @Model.Package.Title</div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span><a class="btn" href="/admin/tours/@Model.Tour.Id/packages/@Model.Package.Id/edit">Edit text</a>
+</div>
+<partial name="_Message" />
+<div class="card photo-rows">
+@foreach (var r in rows)
+{
+    <form method="post" asp-route-id="@Model.Tour.Id" asp-route-tourid="@Model.Package.Id" enctype="multipart/form-data" class="photo-row">
+        <b>@r.Label</b>
+        <img src="@Model.ImageUrl(r.File)" alt="" />
+        <div>
+            <input type="hidden" name="which" value="@r.Which" />
+            <div class="file-row"><input type="file" name="image" accept=".gif,.jpg,.png" required /> <input type="submit" value="Upload" class="btn" /></div>
+            @if (Model.FailedImage == r.Which) { <div class="text-err">@Model.Error</div> }
+        </div>
+    </form>
+}
+</div>
+<input type="button" value="Back" class="btn" data-href="/admin/tours" />

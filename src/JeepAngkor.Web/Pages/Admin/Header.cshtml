@@ -1,0 +1,33 @@
+@page "/admin/header"
+@model JeepAngkor.Web.Pages.Admin.HeaderModel
+@* Legacy home_top.aspx: logo, favicon, e-mail, telephone (Db_Header 1). *@
+@{ ViewData["Title"] = "Home top"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / Home page</div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span>
+</div>
+<partial name="_Message" />
+<div class="grid-2">
+    <form method="post" asp-page-handler="Logo" enctype="multipart/form-data" class="card">
+        <h2>Logo</h2>
+        <img class="media-preview" src="@Model.ImageUrl(Model.Header?.DesTop)" alt="Current logo" />
+        <div class="file-row"><input type="file" name="image" accept=".gif,.jpg,.png" required /> <input type="submit" value="Upload" class="btn" /></div>
+        <small class="hint">GIF, JPG or PNG, 5 MB at most.</small>
+        @if (Model.LogoMessage is not null) { <div class="alert alert-err">@Model.LogoMessage</div> }
+    </form>
+    <form method="post" asp-page-handler="Icon" enctype="multipart/form-data" class="card">
+        <h2>Browser icon</h2>
+        <img class="media-preview icon" src="@Model.ImageUrl(Model.Header?.DesTop1)" alt="Current icon" />
+        <div class="file-row"><input type="file" name="image" accept=".gif,.jpg,.png" required /> <input type="submit" value="Upload" class="btn" /></div>
+        <small class="hint">GIF, JPG or PNG, 5 MB at most.</small>
+        @if (Model.IconMessage is not null) { <div class="alert alert-err">@Model.IconMessage</div> }
+    </form>
+</div>
+<form method="post" asp-page-handler="Contact" class="card">
+    <h2>Contact shown in the top bar</h2>
+    <div class="grid-2">
+        <div class="field"><label asp-for="Email">E-mail</label><input asp-for="Email" type="text" /></div>
+        <div class="field"><label asp-for="Phone">Telephone</label><input asp-for="Phone" /></div>
+    </div>
+    <div class="actions"><input type="submit" value="Save" class="btn btn-primary" /><input type="button" value="Back" class="btn" data-href="/admin" /></div>
+</form>

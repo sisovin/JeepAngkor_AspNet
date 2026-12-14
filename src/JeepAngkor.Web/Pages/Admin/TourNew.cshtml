@@ -1,0 +1,14 @@
+@page "/admin/tours/new"
+@model JeepAngkor.Web.Pages.Admin.TourNewModel
+@* Legacy tour_insert.aspx *@
+@{ ViewData["Title"] = "Add a tour menu"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / <a href="/admin/tours">Tours</a></div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span>
+</div>
+<partial name="_Message" />
+<form method="post" class="card">
+    @if (Model.Error is not null) { <div class="alert alert-err">@Model.Error</div> }
+    <div class="field"><label asp-for="TourName">Menu name</label><input asp-for="TourName" maxlength="255" /><small>The menu starts with price "$0.00" and a placeholder photo. Edit it afterwards.</small></div>
+    <div class="actions"><input type="submit" value="Save" class="btn btn-primary" /><input type="button" value="Back" class="btn" data-href="/admin/tours" /></div>
+</form>

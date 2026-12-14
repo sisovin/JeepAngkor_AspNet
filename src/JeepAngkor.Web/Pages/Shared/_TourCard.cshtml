@@ -1,0 +1,5 @@
+@model (JeepAngkor.Core.Content.TourCard Card, bool CapitalizeHeading)
+@* One t_box card, as built by tour.aspx (Page_Init list and Display_Related) and tour-detail.aspx. The odd
+   style values (text-align: ; and the unquoted style=margin: 0px;) are copied from the legacy strings. *@
+@{ var c = Model.Card; }
+<div class="col-md-4 col-sm-6"><div class="t_box"><a href="@c.DetailUrl" title="@c.Title"><img src="@c.ImageUrl" class="img-responsive" alt="@c.Title" /></a><div class="t_price"><span>From: @c.PriceText</span></div><!-- end t_price --><div class="t_desc">@if (Model.CapitalizeHeading) {<h3 style="text-transform:capitalize;"><a href="@c.DetailUrl" title="@c.Title">@c.Title</a></h3>} else {<h3><a href="@c.DetailUrl" title="@c.Title">@c.Title</a></h3>}<p style="margin: 0px 0px 10px; text-align: ; line-height: 16.5pt;"><strong><u>@c.TourTitle: </u></strong><b><span style=margin: 0px;>@c.TourDay</span></b></p>@Html.Raw(c.DescriptionHtml)<div class="t_button"><a class="btn-green" href="@c.DetailUrl" title="@c.Title">View Details</a></div><!-- end t_button --></div><!-- end t_desc --></div><!-- end t_box --></div><!-- end col -->

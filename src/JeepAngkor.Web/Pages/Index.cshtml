@@ -1,0 +1,49 @@
+﻿@page
+@model IndexModel
+@* Converted from Default.aspx (+ _Default.Display_tours). Page title stays Tbl_Title 1 (Default.aspx never set one). *@
+    <section class="content_wrapper">
+<div class="container">
+<div class="row">
+<div class="col-md-9">
+<div class="content">
+<h1>Welcome to @Model.PageData.BrandName</h1>
+    <div>
+        @Html.Raw(Model.PageData.BodyHtml)
+    </div>
+    <!-- end content -->
+</div>
+    <div class="package_tour">
+    <h2>The Most Popular Tours:</h2>
+
+    <div class="row">
+@foreach (var t in Model.PageData.Tours)
+{
+<div class="col-md-4 col-sm-6"><div class="tour_box"><a href="~/tour?id=@t.Id&amp;title=@(t.Slug).html" title="@t.Title"><img src="@t.ImageUrl" alt="@t.Title" class="img-responsive" />	</a><div class="tour_price"><span>From @t.PriceText</span></div><!-- end tour_price --><div class="tour_title"><h3><a href="~/tour?id=@t.Id&amp;title=@(t.Slug).html" title="@t.Title">@t.TitleUpper</a></h3></div><!-- end tour_title --></div><!-- end tour_box --></div><!-- end col -->
+}
+
+
+    </div>
+        <!-- end row -->
+
+    </div>
+    <!-- end package_toour -->
+
+</div><!-- end col -->
+<div class="col-md-3">
+<div class="tripadvisor_widget">
+        @Html.Raw(Model.PageData.TripAdvisorHtml)
+</div><!-- end tripadvisor_widget -->
+
+<div class="facebook_widget">
+    @Html.Raw(Model.PageData.LeftHtml)
+	</div>
+</div><!-- end facebook_widget -->
+
+<div class="clear"></div>
+
+</div><!-- end col -->
+</div>
+    <!-- end row -->
+
+        <!-- end container -->
+</section>

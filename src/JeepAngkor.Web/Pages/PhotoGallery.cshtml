@@ -1,0 +1,24 @@
+@page "/photo-gallery"
+@model PhotoGalleryModel
+@{ ViewData["Title"] = Model.PageData.PageTitle; }
+@* Converted from photo-gallery.aspx (+ photo_gallery.Page_Init). Title/alt are the brand name, as in the legacy code. *@
+    <section class="content_wrapper">
+<div class="container">
+<div class="content">
+<h1 align="center">Photo Gallery</h1>
+</div><!-- end content -->
+
+<div id="vlightbox1" style="min-height:200px;margin-top: 40px;">
+<div class="row">
+@foreach (var p in Model.PageData.Photos)
+{
+<div class="col-md-3 col-sm-3 col-xs-6 gallery-cus">    <a class="vlightbox1" href="@p.ImageUrl" title="@Model.PageData.BrandName"><img class="img-responsive" src="@p.ImageUrl" alt="@Model.PageData.BrandName" /></a></div><!-- end col -->
+}
+
+
+</div><!--end row-->
+</div><!-- end vlightbox1 -->
+<div class="clear"></div>
+
+</div><!-- end container -->
+</section>

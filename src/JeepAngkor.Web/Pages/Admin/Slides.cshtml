@@ -1,0 +1,23 @@
+@page "/admin/slides"
+@model JeepAngkor.Web.Pages.Admin.SlidesModel
+@* Legacy Homeslide_show.aspx *@
+@{ ViewData["Title"] = "Home slideshow"; }
+<div class="page-head">
+    <div><div class="crumb"><a href="/admin">Dashboard</a> / Home page</div><h1>@ViewData["Title"]</h1></div>
+    <span class="spacer"></span><a class="btn btn-primary" href="/admin/slides/new">+ Add slide</a>
+</div>
+<partial name="_Message" />
+@if (Model.Slides.Count == 0) { <div class="card empty">No slides yet.</div> }
+<div class="tiles">
+@foreach (var s in Model.Slides)
+{
+    <div class="tile">
+        <img class="thumb" src="@Model.ImageUrl(s.FileImage)" alt="@s.Alt" loading="lazy" />
+        <div class="body"><b>@s.Title</b><span>Alt: @s.Alt</span></div>
+        <div class="foot">
+            <a class="btn btn-sm" href="/admin/slides/@s.Id/edit">Edit</a>
+            <a class="btn btn-sm" href="/admin/slides/@s.Id/delete">Delete</a>
+        </div>
+    </div>
+}
+</div>

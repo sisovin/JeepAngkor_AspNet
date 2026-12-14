@@ -1,0 +1,74 @@
+@page "/tour-detail"
+@model TourDetailModel
+@{
+    Layout = "_TourLayout";
+    ViewData["Title"] = Model.PageData.PageTitle;
+    var d = Model.PageData;
+}
+@* Converted from tour-detail.aspx (+ tour_detail.Page_Init). *@
+<section class="content_wrapper">
+<div class="container">
+<div class="content">
+<h1>@d.Name</h1>
+<ol class="breadcrumb">
+	<li>You are here</li>
+	<li><a href="~/" title="Home">Home</a></li>
+	<li><a href="@d.CategoryUrl" title="@d.CategoryTitle">@d.CategoryTitle</a></li>
+	<li class="active">@d.Name</li>
+</ol>
+<div class="row">
+<div class="col-md-6 col-sm-6">
+<div id="amazingslider-wrapper-1" style="display:block;position:relative;max-width:620px;margin:0px auto">
+<div id="amazingslider-1" style="display:block;position:relative;margin:0 auto;">
+<ul class="amazingslider-slides" style="display:none;">
+@foreach (var url in d.PhotoUrls)
+{
+<li><img src="@url" alt="@d.Name" /></li>
+}
+</ul>
+</div>
+</div><!-- end amazing slide -->
+</div><!-- end col -->
+<div class="col-md-6 col-sm-6">
+<div class="tour_overview">
+<p style="font-size:13pt; text-transform:capitalize;">
+	<b>@d.Name</b>
+</p>
+<p style="margin: 0px 0px 10px; text-align: justify; line-height: 16.5pt;">
+	<b><span style="margin: 0px; text-transform:capitalize;">@d.TourCode</span></b></p>
+<p>
+    @Html.Raw(d.DescriptionHtml)
+</p>
+<div class="tour_price_home" style="margin-top: 10px;position: relative;top: 0;left: 0;">
+	<p>Start From:<br><span>@d.PriceText</span></p>
+</div><!-- end tour_price -->
+<!-- end share -->
+<div class="mgr-top-20">
+	<a class="btnorange" href="@d.BookingUrl" title="@d.BookingTitle">Book Now</a>
+</div>
+</div><!-- end tour_overview -->
+</div><!-- end col -->
+</div><!-- end row -->
+<div class="tour_detail">
+    <p style="font-size:13pt;  text-transform:capitalize; text-decoration:underline; color: orangered; margin-bottom:10px; font-weight:bolder">&gt;&gt; Tour Itinerary :</p>
+    @Html.Raw(d.DetailHtml)
+</div>
+     <!-- end tour_detail -->
+    <div class="mgr-top-20">
+	<a class="btnorange" href="@d.BookingUrl" title="@d.BookingTitle">Book Now</a>
+</div>
+    <!-- end tour_detail -->
+</div><!-- end content -->
+</div><!-- end container -->
+</section><!-- end content_wrapper -->
+<section class="package_tour">
+<div class="container">
+<h2>Related Tours</h2>
+<div class="row">
+@foreach (var t in d.Related)
+{
+    <partial name="_TourCard" model="(t, false)" />
+}
+</div><!-- end row -->
+</div><!-- end container -->
+</section><!-- end package_tour -->
